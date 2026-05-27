@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block title %}期間查詢 BMI 紀錄 - BMI 計算與管理網站{% endblock %}
+{% block content %}
+<h2 class="h5 mb-3">期間查詢 BMI 紀錄</h2>
+
+<div class="d-flex flex-wrap gap-2 mb-3">
+  <a href="{% url 'bmi_mgt:query' %}?quick=last7" class="btn btn-outline-primary btn-sm {% if quick == 'last7' %}active{% endif %}">最近 7 天</a>
+  <a href="{% url 'bmi_mgt:query' %}?quick=today" class="btn btn-outline-primary btn-sm {% if quick == 'today' %}active{% endif %}">今天</a>
+  <a href="{% url 'bmi_mgt:query' %}?quick=week" class="btn btn-outline-primary btn-sm {% if quick == 'week' %}active{% endif %}">本週</a>
+  <a href="{% url 'bmi_mgt:query' %}?quick=month" class="btn btn-outline-primary btn-sm {% if quick == 'month' %}active{% endif %}">本月</a>
+</div>
+
+<form method="get" class="row g-3 align-items-end mb-4">
+  <div class="col-12 col-md-4">
+    <label for="start_date" class="form-label">起始日期</label>
+    <input type="date" id="start_date" name="start_date" class="form-control" value="{{ start_date }}">
+  </div>
+  <div class="col-12 col-md-4">
+    <label for="end_date" class="form-label">結束日期</label>
+    <input type="date" id="end_date" name="end_date" class="form-control" value="{{ end_date }}">
+  </div>
+  <div class="col-12 col-md-4 d-flex gap-2">
+    <input type="hidden" name="quick" value="{{ quick }}">
+    <button type="submit" class="btn btn-primary">查詢</button>
+    <a href="{% url 'bmi_mgt:query' %}" class="btn btn-outline-secondary">清除條件</a>
+    <a href="{% url 'bmi_mgt:export_csv' %}{% if query_string %}?{{ query_string }}{% endif %}" class="btn btn-outline-success">匯出 CSV</a>
+  </div>
+</form>
+
+{% if error_message %}
+  <div class="alert alert-danger">{{ error_message }}</div>
+{% endif %}
+
+{% if has_query and not error_message %}
+  {% if records %}
+    <div class="table-responsive">
+      <table class="table table-striped align-middle">
+        <thead class="table-light">
+          <tr>
+            <th>時間</th>
+            <th>身高(cm)</th>
+            <th>體重(kg)</th>
+            <th>BMI</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for r in records %}
+          <tr>
+            <td>{{ r.measured_at|date:"Y-m-d H:i:s" }}</td>
+            <td>{{ r.height_cm }}</td>
+            <td>{{ r.weight_kg }}</td>
+            <td>{{ r.bmi_value }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="d-flex justify-content-between align-items-center mt-3">
+      <div>
+        第 {{ page_obj.number }} 頁 / 共 {{ page_obj.paginator.num_pages }} 頁
+      </div>
+      <div>
+        {% if page_obj.has_previous %}
+          <a class="btn btn-outline-secondary btn-sm me-2" href="?{% if query_string %}{{ query_string }}&{% endif %}page={{ page_obj.previous_page_number }}">前一頁</a>
+        {% else %}
+          <button class="btn btn-outline-secondary btn-sm me-2" disabled>前一頁</button>
+        {% endif %}
+        {% if page_obj.has_next %}
+          <a class="btn btn-outline-secondary btn-sm" href="?{% if query_string %}{{ query_string }}&{% endif %}page={{ page_obj.next_page_number }}">後一頁</a>
+        {% else %}
+          <button class="btn btn-outline-secondary btn-sm" disabled>後一頁</button>
+        {% endif %}
+      </div>
+    </div>
+  {% else %}
+    <div class="alert alert-info">此期間沒有任何 BMI 紀錄。</div>
+  {% endif %}
+{% elif not has_query %}
+  <div class="alert alert-secondary">預設顯示最近 7 天紀錄。你也可以選擇起始與結束日期後按「查詢」，或使用上方快捷區間。</div>
+{% endif %}
+{% endblock %}

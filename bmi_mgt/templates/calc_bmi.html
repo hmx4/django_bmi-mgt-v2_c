@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}計算 BMI - BMI 計算與管理網站{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-8 col-lg-6">
+    <div class="card">
+      <div class="card-body">
+        <h2 class="h5 mb-3">計算 BMI</h2>
+        {% if form.non_field_errors %}
+          <div class="alert alert-danger">{{ form.non_field_errors }}</div>
+        {% endif %}
+        <form method="post" class="row g-3">
+          {% csrf_token %}
+          <div class="col-12">
+            <label for="id_height_cm" class="form-label">身高（公分）</label>
+            {{ form.height_cm }}
+            {% if form.height_cm.errors %}
+              <div class="text-danger small mt-1">{{ form.height_cm.errors }}</div>
+            {% endif %}
+          </div>
+          <div class="col-12">
+            <label for="id_weight_kg" class="form-label">體重（公斤）</label>
+            {{ form.weight_kg }}
+            {% if form.weight_kg.errors %}
+              <div class="text-danger small mt-1">{{ form.weight_kg.errors }}</div>
+            {% endif %}
+          </div>
+          <div class="col-12 d-grid">
+            <button class="btn btn-primary">計算並儲存</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

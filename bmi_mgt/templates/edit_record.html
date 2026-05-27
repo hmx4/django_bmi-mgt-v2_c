@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}修改 BMI 紀錄 - BMI 計算與管理網站{% endblock %}
+{% block content %}
+<h2 class="h5 mb-3">修改 BMI 紀錄</h2>
+
+<div class="card">
+  <div class="card-body">
+    <p class="mb-3">量測時間：{{ record.measured_at|date:"Y-m-d H:i:s" }}</p>
+    {% if form.non_field_errors %}
+      <div class="alert alert-danger">{{ form.non_field_errors }}</div>
+    {% endif %}
+    <form method="post" class="row g-3">
+      {% csrf_token %}
+      <input type="hidden" name="page" value="{{ page }}">
+      <div class="col-12 col-md-6">
+        <label for="id_height_cm" class="form-label">身高 (cm)</label>
+        {{ form.height_cm }}
+        {% if form.height_cm.errors %}
+          <div class="text-danger small mt-1">{{ form.height_cm.errors }}</div>
+        {% endif %}
+      </div>
+      <div class="col-12 col-md-6">
+        <label for="id_weight_kg" class="form-label">體重 (kg)</label>
+        {{ form.weight_kg }}
+        {% if form.weight_kg.errors %}
+          <div class="text-danger small mt-1">{{ form.weight_kg.errors }}</div>
+        {% endif %}
+      </div>
+      <div class="col-12 d-flex gap-2">
+        <button type="submit" class="btn btn-primary">儲存修改</button>
+        <a href="{% url 'bmi_mgt:manage' %}{% if page %}?page={{ page }}{% endif %}" class="btn btn-outline-secondary">取消</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

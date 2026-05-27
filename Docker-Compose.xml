@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Docker Compose 官方格式為 YAML，此檔僅作為課程/命名需求對照。
+  實際執行請使用同目錄的 docker-compose.yml。
+-->
+<docker-compose>
+  <note>Use docker-compose.yml for real deployment.</note>
+</docker-compose>

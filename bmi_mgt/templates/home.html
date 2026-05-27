@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}首頁 - BMI 計算與管理網站{% endblock %}
+{% block content %}
+<div class="p-4 bg-white border rounded-3">
+  <h1 class="h3 mb-3">歡迎來到 BMI 計算與管理網站</h1>
+  <ul>
+    <li><strong>計算 BMI：</strong>輸入身高（公分）與體重（公斤），用 RESTful API 計算並即時顯示。</li>
+    <li><strong>管理紀錄：</strong>自動保存每次計算的時間、身高、體重、BMI 值，並可檢視與刪除。</li>
+  </ul>
+</div>
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}登入 - BMI 計算與管理網站{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6 col-lg-5">
+    <div class="card">
+      <div class="card-body">
+        <h2 class="h5 mb-3">使用者登入</h2>
+        {% if form.non_field_errors %}
+          <div class="alert alert-danger">{{ form.non_field_errors }}</div>
+        {% endif %}
+        <form method="post" class="row g-3">
+          {% csrf_token %}
+          {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+          <div class="col-12">
+            <label for="id_username" class="form-label">帳號</label>
+            <input type="text" name="username" id="id_username" class="form-control" required autofocus>
+          </div>
+          <div class="col-12">
+            <label for="id_password" class="form-label">密碼</label>
+            <input type="password" name="password" id="id_password" class="form-control" required>
+          </div>
+          <div class="col-12 d-grid">
+            <button type="submit" class="btn btn-primary">登入</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

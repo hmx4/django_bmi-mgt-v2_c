@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}管理 BMI 紀錄 - BMI 計算與管理網站{% endblock %}
+{% block content %}
+<h2 class="h5 mb-3">BMI 紀錄</h2>
+{% if records %}
+  <div class="table-responsive">
+    <table class="table table-striped align-middle">
+      <thead class="table-light">
+        <tr>
+          <th>時間</th>
+          <th>身高(cm)</th>
+          <th>體重(kg)</th>
+          <th>BMI</th>
+          <th class="text-end">操作</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in records %}
+        <tr>
+          <td>{{ r.measured_at|date:"Y-m-d H:i:s" }}</td>
+          <td>{{ r.height_cm }}</td>
+          <td>{{ r.weight_kg }}</td>
+          <td>{{ r.bmi_value }}</td>
+          <td class="text-end">
+            <div class="d-inline-flex gap-2">
+              <a class="btn btn-outline-primary btn-sm" href="{% url 'bmi_mgt:edit' r.id %}?page={{ page_obj.number }}">修改</a>
+              <form method="post" action="{% url 'bmi_mgt:delete' r.id %}" onsubmit="return confirm('確定刪除此筆紀錄？');">
+                {% csrf_token %}
+                <button class="btn btn-outline-danger btn-sm">刪除</button>
+              </form>
+            </div>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <div class="d-flex justify-content-between align-items-center mt-3">
+  <div>
+    第 {{ page_obj.number }} 頁 / 共 {{ page_obj.paginator.num_pages }} 頁
+  </div>
+  <div>
+    {% if page_obj.has_previous %}
+      <a class="btn btn-outline-secondary btn-sm me-2" href="?page={{ page_obj.previous_page_number }}">前一頁</a>
+    {% else %}
+      <button class="btn btn-outline-secondary btn-sm me-2" disabled>前一頁</button>
+    {% endif %}
+    {% if page_obj.has_next %}
+      <a class="btn btn-outline-secondary btn-sm" href="?page={{ page_obj.next_page_number }}">後一頁</a>
+    {% else %}
+      <button class="btn btn-outline-secondary btn-sm" disabled>後一頁</button>
+    {% endif %}
+  </div>
+  </div>
+{% else %}
+  <div class="alert alert-info">目前沒有任何 BMI 紀錄，請先至「計算BMI」新增。</div>
+{% endif %}
+{% endblock %}
